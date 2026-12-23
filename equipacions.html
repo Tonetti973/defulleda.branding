@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurador d’equipacions | de Fulleda BRANDING · Lleida</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="floating-nav-wrapper" id="floatingNav">
+    <button class="logo-menu-btn" id="logoMenuBtn" aria-label="Obrir menú" aria-expanded="false"><img src="assets/logo.png" alt="de Fulleda BRANDING" /></button>
+    <nav class="branch-menu" id="branchMenu">
+      <div class="branch-root-label">de Fulleda · Branca Web</div>
+      <ul class="branch-list">
+        <li><a href="index.html">Inici i Model de Negoci</a></li>
+        <li><a href="solucions.html">Solucions 360° (Web, Impremta i Tèxtil)</a></li>
+        <li><a href="equipacions.html" class="active">Configurador d’Equipacions</a></li>
+        <li><a href="projectes.html">Demos i Projectes Reals</a></li>
+        <li><a href="consulta.html">Visita Professional (60 €)</a></li>
+        <li><a href="legal.html">CSP, Galetes, RGPD i Legal</a></li>
+      </ul>
+    </nav>
+  </div>
+  <header class="site-header">
+    <a href="index.html" class="brand-title"><img src="assets/logo.png" alt="" class="brand-logo" />de Fulleda BRANDING · Lleida</a>
+    <a href="consulta.html" class="header-cta">Concertar visita (60 €)</a>
+  </header>
+  <main class="main-container">
+    <section class="content-card">
+      <span class="card-tag">Tèxtil esportiu · Configurador natiu</span>
+      <h1>Dissenya la teva equipació.</h1>
+      <p class="lead-text">Tria el producte, els colors (fins a 4), el patró, el nom i el número. Veuràs el resultat en directe (també en 3D) i el pressupost s’actualitza a l’instant. Pots combinar samarreta, pantalons i mitges en una mateixa comanda.</p>
+
+      <div class="kit-tabs" role="tablist" aria-label="Productes">
+        <button type="button" class="kit-tab is-active" data-product="samarreta" role="tab" aria-selected="true">Samarreta · 20,60 €</button>
+        <button type="button" class="kit-tab" data-product="pantalons" role="tab" aria-selected="false">Pantalons · 12,40 €</button>
+        <button type="button" class="kit-tab" data-product="mitges_llises" role="tab" aria-selected="false">Mitges llises · 4,95 €</button>
+        <button type="button" class="kit-tab" data-product="mitges_personalitzades" role="tab" aria-selected="false">Mitges personalitzades · 8,95 €</button>
+      </div>
+
+      <div class="kit-app">
+        <aside class="kit-rail" aria-label="Seccions del disseny">
+          <button type="button" class="kit-rail-btn" data-kit-tab="disseny" data-show="shirt pants socks socks_custom" aria-pressed="false" title="Disseny general">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><line x1="13.5" y1="6.5" x2="17.5" y2="10.5"/></svg>
+            <span>Disseny</span>
+          </button>
+          <button type="button" class="kit-rail-btn" data-kit-tab="color" data-show="shirt pants socks socks_custom" aria-pressed="false" title="Colors">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="4.2" r="1.4"/><circle cx="12" cy="19.8" r="1.4"/><circle cx="4.2" cy="12" r="1.4"/><circle cx="19.8" cy="12" r="1.4"/><circle cx="6.5" cy="6.5" r="1.4"/><circle cx="17.5" cy="6.5" r="1.4"/><circle cx="6.5" cy="17.5" r="1.4"/><circle cx="17.5" cy="17.5" r="1.4"/></svg>
+            <span>Color</span>
+          </button>
+          <button type="button" class="kit-rail-btn" data-kit-tab="patro" data-show="shirt pants socks socks_custom" aria-pressed="false" title="Patrons">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg>
+            <span>Patró</span>
+          </button>
+          <button type="button" class="kit-rail-btn" data-kit-tab="degradat" data-show="shirt" aria-pressed="false" title="Degradats">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><defs><linearGradient id="kitRailDeg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0.08"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#kitRailDeg)"/></svg>
+            <span>Degradat</span>
+          </button>
+          <button type="button" class="kit-rail-btn" data-kit-tab="numero" data-show="shirt pants" aria-pressed="false" title="Número">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10.5 9.2 12.4 7.5v9"/></svg>
+            <span>Número</span>
+          </button>
+          <button type="button" class="kit-rail-btn" data-kit-tab="nom" data-show="shirt" aria-pressed="false" title="Nom">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.4" r="2.6"/><path d="M7.2 17.4c1-2.3 2.8-3.4 4.8-3.4s3.8 1.1 4.8 3.4"/></svg>
+            <span>Nom</span>
+          </button>
+          <button type="button" class="kit-rail-btn" data-kit-tab="text" data-show="shirt socks_custom" aria-pressed="false" title="Text">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.2 9.4V8h7.6v1.4M12 8v8.6M10 16.6h4"/></svg>
+            <span>Text</span>
+          </button>
+          <button type="button" class="kit-rail-btn" data-kit-tab="logotip" data-show="shirt pants socks_custom" aria-pressed="false" title="Logotip">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.6" cy="9.6" r="1.6"/><path d="M4 17l4.8-4.6 3.4 3.2 2.8-2.4L20 17.4"/></svg>
+            <span>Logotip</span>
+          </button>
+          <div class="kit-rail-history">
+            <button type="button" id="kitUndo" aria-label="Desfer" title="Desfer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6"/></svg></button>
+            <button type="button" id="kitRedo" aria-label="Refer" title="Refer" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 7 5 5-5 5"/><path d="M20 12h-9a6 6 0 0 0-6 6"/></svg></button>
+          </div>
+        </aside>
+
+        <div class="kit-workbench">
+          <div class="kit-workbench-main">
+            <div class="kit-preview-card" id="kitPreviewCard">
+              <div class="kit-view-toggle" id="kitViewToggle" role="group" aria-label="Tipus de vista">
+                <button type="button" class="kit-view-btn is-active" data-view="2d" aria-pressed="true">Vista il·lustrada</button>
+                <button type="button" class="kit-view-btn" data-view="3d" aria-pressed="false">Vista 3D · 360°</button>
+              </div>
+              <div class="kit-stage">
+                <div class="kit-preview" id="kitPreview" aria-live="polite"></div>
+                <div class="kit-3d" id="kit3d" hidden></div>
+                <div class="kit-3d-controls" id="kit3dControls" hidden>
+                  <button type="button" class="kit-3d-btn" data-action3d="in" aria-label="Ampliar la vista" title="Ampliar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+                  <button type="button" class="kit-3d-btn" data-action3d="out" aria-label="Reduir la vista" title="Reduir"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+                  <button type="button" class="kit-3d-btn" data-action3d="reset" aria-label="Reiniciar la vista" title="Reiniciar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><polyline points="4 4 4 9 9 9"/></svg></button>
+                </div>
+                <div class="kit-pos-picker" id="kitPosPicker" hidden>
+                  <button type="button" class="kit-pos-back" id="kitPosClose">‹ Enrere</button>
+                  <strong class="kit-pos-title" id="kitPosTitle"></strong>
+                  <p class="kit-pos-hint">Tria una posició estàndard per a la peça activa.</p>
+                  <div class="kit-pos-grid" id="kitPosGrid"></div>
+                </div>
+              </div>
+              <div class="kit-side-toggle" id="kitSideToggle" hidden>
+                <button type="button" class="kit-side-btn is-active" data-side="front">Davant</button>
+                <button type="button" class="kit-side-btn" data-side="back">Darrere</button>
+              </div>
+              <p class="kit-preview-note" id="kitPreviewNote"></p>
+              <div class="kit-bottombar">
+                <span class="kit-unit-price">Preu unitari: <strong id="kitUnitPrice">20,60 €</strong></span>
+                <div class="kit-bottombar-actions">
+                  <button type="button" class="kit-bar-btn" id="kitInfoBtn">Informació</button>
+                  <button type="button" class="kit-bar-btn" id="kitSaveBtn">Desa la vista</button>
+                  <button type="button" class="kit-bar-btn" id="kitNamesBtn">Previsualitza noms i números</button>
+                  <button type="button" class="kit-bar-btn is-primary" id="kitFinishBtn">Finalitza la configuració</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="kitSections" hidden>
+        <div class="kit-section" data-section="disseny">
+          <div data-show="shirt">
+            <h3>Models de samarreta</h3>
+            <p class="kit-hint">Aquestes 78 fotos són exemples reals de samarretes. Canvien el disseny: el mock-up 3D mostra la samarreta amb els colors i el patró que triïs a «Color» i «Patró», segons el model seleccionat aquí.</p>
+            <div class="kit-gallery" id="kitGallery" role="radiogroup" aria-label="Models de samarreta"></div>
+          </div>
+
+          <h3>Estampat amb IA (opcional)</h3>
+          <div class="form-group">
+            <label for="kitPromptInput">Descriu el dibuix</label>
+            <input id="kitPromptInput" type="text" maxlength="160" placeholder="Ex: ones geomètriques blaves i daurades" />
+          </div>
+          <div class="kit-ai-row">
+            <button type="button" class="kit-action-btn" id="kitAiBtn">Generar estampat</button>
+            <button type="button" class="kit-remove" id="kitAiRemove" hidden>Treure estampat</button>
+          </div>
+          <small class="field-hint">La imatge generada s’aplica com a teixit de la peça activa. Es desa amb la comanda al repositori privat.</small>
+          <div id="kitAiStatus" class="field-hint kit-ai-status" hidden></div>
+
+          <h4 class="kit-subtitle">Unitats</h4>
+          <div class="kit-qty-row">
+            <label for="qtyInput" id="qtyLabel">Unitats de samarreta</label>
+            <input id="qtyInput" type="number" min="0" max="2000" step="1" value="1" inputmode="numeric" />
+          </div>
+          <small class="field-hint">Cada pestanya de producte guarda la seva pròpia quantitat.</small>
+        </div>
+
+        <div class="kit-section" data-section="color">
+          <h3>Colors</h3>
+          <p class="kit-hint">Pots fer servir fins a 4 colors. Tria'ls aquí i després assigna'ls a cada zona de la peça.</p>
+          <div id="kitColorSlots"></div>
+          <h4 class="kit-subtitle">Zones de color</h4>
+          <div class="kit-zones" id="kitZones"></div>
+        </div>
+
+        <div class="kit-section" data-section="patro">
+          <h3>Patrons</h3>
+          <p class="kit-hint">Tria un patró de la col·lecció (<strong id="patroCount">78</strong> tipus). Les mànigues es pinten sempre amb el color de la zona «Mànigues».</p>
+          <div class="kit-filter-row" id="patroFilters" role="group" aria-label="Famílies de patrons"></div>
+          <div class="kit-patterns" id="patroGrid" role="radiogroup" aria-label="Patrons"></div>
+        </div>
+
+        <div class="kit-section" data-section="degradat">
+          <h3>Degradats</h3>
+          <p class="kit-hint">Degradats de color aplicats al teixit de la samarreta.</p>
+          <div class="kit-patterns" id="degradatGrid" role="radiogroup" aria-label="Degradats"></div>
+        </div>
+
+        <div class="kit-section" data-section="nom">
+          <h3>Nom</h3>
+          <div class="form-group">
+            <label for="nomText">Text del nom</label>
+            <input id="nomText" type="text" maxlength="18" placeholder="COGNOM" />
+          </div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Tipografia</span><div class="kit-seg" id="nomFont" role="group" aria-label="Tipografia del nom"></div></div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Color del text</span><div class="zone-slots" id="nomColor"></div></div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Alçada i amplada (cm)</span><div class="kit-size"><input id="nomHeight" type="number" min="1" max="12" step="0.1" value="3.3" inputmode="decimal" aria-label="Alçada del nom (cm)" /><span>×</span><input id="nomWidth" type="number" min="4" max="30" step="1" value="30" inputmode="numeric" aria-label="Amplada del nom (cm)" /></div></div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Angle</span><div class="kit-angle"><input id="nomAngle" type="range" min="-45" max="45" step="5" value="0" aria-label="Angle del nom" /><output id="nomAngleOut">0°</output></div></div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Posició</span><button type="button" class="kit-link-btn" id="nomPosBtn">Posicions estàndard ›</button></div>
+          <div class="kit-prop-actions">
+            <button type="button" class="kit-mini-btn" id="nomCenterBtn">Centrar el nom</button>
+            <button type="button" class="kit-mini-btn" id="nomLockBtn" aria-pressed="false">Bloquejar</button>
+            <button type="button" class="kit-mini-btn" id="nomLayerBtn" aria-pressed="false">Enviar darrere</button>
+          </div>
+          <h4 class="kit-subtitle">Afegir noms</h4>
+          <p class="kit-hint">Defineix un text d’exemple per als noms de l’equip.</p>
+          <div class="kit-seg kit-tabs-mini" id="nomsMode" role="tablist" aria-label="Noms o inicials">
+            <button type="button" class="kit-seg-btn is-active" data-mode="names" role="tab" aria-selected="true">Noms</button>
+            <button type="button" class="kit-seg-btn" data-mode="initials" role="tab" aria-selected="false">Inicials</button>
+          </div>
+          <div class="kit-add-row">
+            <input id="nomAddInput" type="text" maxlength="18" placeholder="Afegeix un nom" aria-label="Afegeix un nom" />
+            <button type="button" class="kit-mini-btn" id="nomAddBtn" aria-label="Afegeix un nom">+</button>
+          </div>
+          <ul class="kit-names-list" id="nomList"></ul>
+          <p class="kit-note">«COGNOM» és un text d’exemple que pots col·locar diverses vegades (per exemple davant i darrere). Per afegir un sobrenom, tria «Inicials». Els noms de l’equip es poden veure amb «Previsualitza noms i números».</p>
+        </div>
+
+        <div class="kit-section" data-section="numero">
+          <h3>Número</h3>
+          <div class="form-group">
+            <label for="numText">Dorsal</label>
+            <input id="numText" type="number" min="0" max="99" inputmode="numeric" placeholder="10" />
+          </div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Tipografia</span><div class="kit-seg" id="numFont" role="group" aria-label="Tipografia del número"></div></div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Color del text</span><div class="zone-slots" id="numColor"></div></div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Alçada i amplada (cm)</span><div class="kit-size"><input id="numHeight" type="number" min="1" max="28" step="0.1" value="18.9" inputmode="decimal" aria-label="Alçada del número (cm)" /><span>×</span><input id="numWidth" type="number" min="4" max="30" step="1" value="30" inputmode="numeric" aria-label="Amplada del número (cm)" /></div></div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Angle</span><div class="kit-angle"><input id="numAngle" type="range" min="-45" max="45" step="5" value="0" aria-label="Angle del número" /><output id="numAngleOut">0°</output></div></div>
+          <div class="kit-prop-row"><span class="kit-prop-label">Posició</span><button type="button" class="kit-link-btn" id="numPosBtn">Posicions estàndard ›</button></div>
+          <div class="kit-prop-actions">
+            <button type="button" class="kit-mini-btn" id="numCenterBtn">Centrar el número</button>
+            <button type="button" class="kit-mini-btn" id="numLockBtn" aria-pressed="false">Bloquejar</button>
+            <button type="button" class="kit-mini-btn" id="numLayerBtn" aria-pressed="false">Enviar darrere</button>
+          </div>
+        </div>
+
+        <div class="kit-section" data-section="text">
+          <h3>Text</h3>
+          <div class="form-group" data-show="shirt"><label for="equipInput">Text del pit (nom de l’equip)</label><input id="equipInput" type="text" maxlength="18" placeholder="Nom del club" /></div>
+          <div class="form-group" data-show="socks_custom"><label for="mitgesTextInput">Text a les mitges</label><input id="mitgesTextInput" type="text" maxlength="10" placeholder="Inicials" /></div>
+        </div>
+
+        <div class="kit-section" data-section="logotip">
+          <h3>Logotip</h3>
+          <div class="form-group">
+            <label for="logoInput">Logotip (pit o lateral)</label>
+            <input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp" />
+            <small class="field-hint">PNG, JPG o WEBP, màxim 650 KB. Es desa amb la comanda al repositori privat.</small>
+            <div class="kit-logo-preview" id="logoPreview" hidden><img id="logoPreviewImg" alt="Logotip carregat" /><button type="button" class="kit-remove" id="logoRemove">Treure</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kit-below">
+        <div class="kit-section" id="kitSummary">
+          <h3>Resum de la comanda</h3>
+          <div id="kitItems"><p class="kit-empty">Encara no hi ha unitats afegides.</p></div>
+          <div class="kit-total-row"><span>Subtotal</span><span id="sumSubtotal">0,00 €</span></div>
+          <div class="kit-total-row"><span>IVA (21 %)</span><span id="sumIva">0,00 €</span></div>
+          <div class="kit-total-row"><span>Gestió de comanda (15 %)</span><span id="sumGestio">0,00 €</span></div>
+          <div class="kit-total-row is-total"><span>Total</span><span id="sumTotal">0,00 €</span></div>
+        </div>
+
+        <div class="kit-section" id="kitContact">
+          <h3>Dades de contacte</h3>
+          <div class="kit-row">
+            <div class="form-group"><label for="kitName">Nom i cognoms *</label><input id="kitName" type="text" required autocomplete="name" /></div>
+            <div class="form-group"><label for="kitEmail">Correu electrònic *</label><input id="kitEmail" type="email" required autocomplete="email" /></div>
+          </div>
+          <div class="kit-row">
+            <div class="form-group"><label for="kitPhone">Telèfon *</label><input id="kitPhone" type="tel" required autocomplete="tel" /></div>
+            <div class="form-group"><label for="kitNotes">Notes o esdeveniment</label><input id="kitNotes" type="text" maxlength="160" /></div>
+          </div>
+          <label class="form-check"><input id="kitConsent" type="checkbox" required /><span>He llegit la <a href="legal.html">informació legal</a> i accepto el tractament de les meves dades i del disseny per gestionar la comanda.</span></label>
+          <div id="kitResult" class="status-banner" hidden></div>
+          <button type="button" class="btn-primary" id="kitSubmit">Enviar la sol·licitud de comanda</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="kit-modal" id="kitModal" hidden>
+    <div class="kit-modal-card" role="dialog" aria-modal="true" aria-labelledby="kitModalTitle">
+      <header class="kit-modal-head">
+        <h2 id="kitModalTitle"></h2>
+        <button type="button" class="kit-modal-close" id="kitModalClose" aria-label="Tancar">✕</button>
+      </header>
+      <div class="kit-modal-body">
+        <div class="kit-modal-rail" id="kitModalRail"></div>
+        <div class="kit-modal-stage" id="kitModalStage"></div>
+        <div class="kit-modal-panel" id="kitModalPanel"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <nav class="footer-nav"><a href="index.html">Inici</a><a href="solucions.html">Solucions 360°</a><a href="equipacions.html">Configurador d’Equipacions</a><a href="projectes.html">Demos i Projectes</a><a href="consulta.html">Visita Professional (60 €)</a><a href="legal.html">CSP, Galetes, RGPD i Avís Legal</a></nav>
+    <div class="footer-meta">
+      <span>© 2026 <strong>de Fulleda BRANDING</strong> · Lleida</span>
+      <span class="footer-end">
+        <span class="footer-arch">Arquitectura: repositori al núvol, PostgreSQL i SumUp</span>
+        <span class="footer-social">
+          <a href="https://instagram.com/defulleda.branding" target="_blank" rel="noopener" aria-label="Instagram de de Fulleda BRANDING" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.2" y1="6.8" x2="17.2" y2="6.8"/></svg></a>
+          <a href="mailto:defulleda.branding@gmail.com" aria-label="Correu electrònic" title="defulleda.branding@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13 20.5 7"/></svg></a>
+        </span>
+      </span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+  <script type="module" src="equipacions.js"></script>
+</body>
+</html>

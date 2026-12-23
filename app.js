@@ -3,36 +3,59 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggleBtn = document.getElementById('logoMenuBtn');
   const branchMenu = document.getElementById('branchMenu');
 
+  let menuOpen = false;
+
+  function closeMenu() {
+    if (!branchMenu || !toggleBtn) return;
+    branchMenu.classList.remove('is-open');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    menuOpen = false;
+  }
+
   if (toggleBtn && branchMenu) {
     toggleBtn.addEventListener('click', (event) => {
       event.stopPropagation();
       const isOpen = branchMenu.classList.toggle('is-open');
       toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      menuOpen = isOpen;
+      // Freeze the menu in place while it is open so links stay clickable
+      if (menuOpen) targetY = currentY;
     });
 
     document.addEventListener('click', (event) => {
-      if (!navWrapper.contains(event.target)) {
-        branchMenu.classList.remove('is-open');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-      }
+      if (!navWrapper.contains(event.target)) closeMenu();
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        branchMenu.classList.remove('is-open');
-        toggleBtn.setAttribute('aria-expanded', 'false');
-      }
+      if (event.key === 'Escape') closeMenu();
     });
   }
 
-  let targetY = 85;
-  let currentY = 85;
+  let targetY = 0;
+  let currentY = 0;
+
+  function getMinTop() {
+    const header = document.querySelector('.site-header');
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    return Math.max(20, headerBottom + 14);
+  }
 
   function updateTargetY(clientY) {
-    const minTop = 20;
+    if (menuOpen) return;
+    const minTop = getMinTop();
     const maxBottom = window.innerHeight - 100;
     targetY = Math.max(minTop, Math.min(clientY - 32, maxBottom));
   }
+
+  targetY = getMinTop();
+  currentY = targetY;
+  if (navWrapper) navWrapper.style.top = `${currentY}px`;
+
+  window.addEventListener('resize', () => {
+    const minTop = getMinTop();
+    if (targetY < minTop) targetY = minTop;
+    if (currentY < minTop) currentY = minTop;
+  });
 
   window.addEventListener('mousemove', (event) => updateTargetY(event.clientY), { passive: true });
   window.addEventListener('touchmove', (event) => {
@@ -49,6 +72,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const bookingForm = document.getElementById('bookingForm');
   const sumupStatusBox = document.getElementById('sumupStatusBox');
   const submitBtn = document.getElementById('submitBookingBtn');
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+  }
 
   if (bookingForm) {
     fetch('/api/health')
@@ -73,13 +105,43 @@ document.addEventListener('DOMContentLoaded', () => {
     bookingForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const formData = Object.fromEntries(new FormData(bookingForm).entries());
+      const dniInput = document.getElementById('dniFile');
+      const dniFile = dniInput && dniInput.files ? dniInput.files[0] : null;
+
+      if (!dniFile) {
+        alert('Cal adjuntar una foto del DNI o del DIC equivalent.');
+        return;
+      }
+      const allowedDni = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+      if (!allowedDni.includes(dniFile.type)) {
+        alert('Format del DNI/DIC no admès. Fes servir JPG, PNG, WEBP o PDF.');
+        return;
+      }
+      if (dniFile.size > 3 * 1024 * 1024) {
+        alert('La imatge del DNI/DIC és massa gran. El màxim és de 3 MB.');
+        return;
+      }
+
       if (submitBtn) submitBtn.disabled = true;
 
       try {
+        const dniDataUrl = await readFileAsDataUrl(dniFile);
+        const payload = {
+          clientName: formData.clientName,
+          clientEmail: formData.clientEmail,
+          clientPhone: formData.clientPhone,
+          telegram: formData.telegram,
+          avatarUrl: formData.avatarUrl || '',
+          projectType: formData.projectType,
+          notes: formData.notes || '',
+          consent: formData.consent === 'on',
+          dni: dniDataUrl
+        };
+
         const response = await fetch('/api/sumup-checkout', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(formData)
+          body: JSON.stringify(payload)
         });
         const result = await response.json();
 

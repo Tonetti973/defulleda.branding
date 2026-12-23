@@ -15,6 +15,7 @@
       <ul class="branch-list">
         <li><a href="index.html">Inici i Model de Negoci</a></li>
         <li><a href="solucions.html">Solucions 360° (Web, Impremta i Tèxtil)</a></li>
+        <li><a href="equipacions.html">Configurador d’Equipacions</a></li>
         <li><a href="projectes.html">Demos i Projectes Reals</a></li>
         <li><a href="consulta.html" class="active">Visita Professional (60 €)</a></li>
         <li><a href="legal.html">CSP, Galetes, RGPD i Legal</a></li>
@@ -22,7 +23,7 @@
     </nav>
   </div>
   <header class="site-header">
-    <a href="index.html" class="brand-title">de Fulleda BRANDING · Lleida</a>
+    <a href="index.html" class="brand-title"><img src="assets/logo.png" alt="" class="brand-logo" />de Fulleda BRANDING · Lleida</a>
     <a href="consulta.html" class="header-cta">Concertar visita (60 €)</a>
   </header>
   <main class="main-container">
@@ -34,13 +35,32 @@
       <div class="booking-box">
         <form id="bookingForm">
           <div class="form-group"><label for="clientName">Nom i cognoms *</label><input id="clientName" name="clientName" type="text" required autocomplete="name" /></div>
-          <div class="form-group"><label for="clientEmail">Correu electrònic *</label><input id="clientEmail" name="clientEmail" type="email" required autocomplete="email" /></div>
+          <div class="form-group">
+            <label for="clientEmail">Correu electrònic *</label>
+            <input id="clientEmail" name="clientEmail" type="email" required autocomplete="email" placeholder="nom@proton.me" />
+            <small class="field-hint">Recomanat Proton Mail (@proton.me o @protonmail.com): servirà per enviar codis d’inici de sessió i signatures digitals de futures comandes.</small>
+          </div>
           <div class="form-group"><label for="clientPhone">Telèfon *</label><input id="clientPhone" name="clientPhone" type="tel" required autocomplete="tel" /></div>
+          <div class="form-group">
+            <label for="telegramUser">Usuari de Telegram *</label>
+            <input id="telegramUser" name="telegram" type="text" required placeholder="@el_teu_usuari" pattern="@?[A-Za-z0-9_]{5,32}" title="De 5 a 32 caràcters: lletres, números o guió baix" autocomplete="off" />
+            <small class="field-hint">Segona opció per rebre codis d’inici de sessió o signatures digitals mitjançant un bot.</small>
+          </div>
+          <div class="form-group">
+            <label for="avatarUrl">Foto de perfil (enllaç de Gravatar)</label>
+            <input id="avatarUrl" name="avatarUrl" type="url" placeholder="https://www.gravatar.com/avatar/..." />
+            <small class="field-hint">Opcional. Si ho deixes buit, es fa servir el teu àlies de Gravatar a partir del correu electrònic.</small>
+          </div>
+          <div class="form-group">
+            <label for="dniFile">Foto del DNI o DIC equivalent *</label>
+            <input id="dniFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required />
+            <small class="field-hint">Màxim 3 MB. S’accepta el DIC republicà (consellestat.cat). Només s’utilitza per verificar amb IA que ets major d’edat i es desa en un repositori privat.</small>
+          </div>
           <div class="form-group">
             <label for="projectType">Tipus de solució *</label>
             <select id="projectType" name="projectType" required>
               <option value="">Selecciona una opció</option>
-              <option>WebApp+Neon+SumUp</option>
+              <option>WebApp + PostgreSQL + SumUp</option>
               <option>Branding/XX.SS.</option>
               <option>Impremta/Lones</option>
               <option>Tèxtil/Fabricació</option>
@@ -48,14 +68,24 @@
             </select>
           </div>
           <div class="form-group"><label for="notes">Notes i objectius</label><textarea id="notes" name="notes" placeholder="Explica’ns breument què necessites…"></textarea></div>
+          <label class="form-check"><input id="consent" name="consent" type="checkbox" required /><span>He llegit la <a href="legal.html">informació legal</a> i accepto el tractament de les meves dades (inclosa la imatge del DNI/DIC, la IP, l’empresa i la població) per gestionar la consulta i verificar la majoria d’edat.</span></label>
           <button class="btn-primary" id="submitBookingBtn" type="submit">Registrar sol·licitud i pagar 60 €</button>
         </form>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <nav class="footer-nav"><a href="index.html">Inici</a><a href="solucions.html">Solucions 360°</a><a href="projectes.html">Demos i Projectes</a><a href="consulta.html">Visita Professional (60 €)</a><a href="legal.html">CSP, Galetes, RGPD i Avís Legal</a></nav>
-    <div class="footer-meta"><span>© 2026 <strong>de Fulleda BRANDING</strong> · Lleida</span><span>Arquitectura GitHub + Neon + SumUp</span></div>
+    <nav class="footer-nav"><a href="index.html">Inici</a><a href="solucions.html">Solucions 360°</a><a href="equipacions.html">Configurador d’Equipacions</a><a href="projectes.html">Demos i Projectes</a><a href="consulta.html">Visita Professional (60 €)</a><a href="legal.html">CSP, Galetes, RGPD i Avís Legal</a></nav>
+    <div class="footer-meta">
+      <span>© 2026 <strong>de Fulleda BRANDING</strong> · Lleida</span>
+      <span class="footer-end">
+        <span class="footer-arch">Arquitectura: repositori al núvol, PostgreSQL i SumUp</span>
+        <span class="footer-social">
+          <a href="https://instagram.com/defulleda.branding" target="_blank" rel="noopener" aria-label="Instagram de de Fulleda BRANDING" title="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.2" y1="6.8" x2="17.2" y2="6.8"/></svg></a>
+          <a href="mailto:defulleda.branding@gmail.com" aria-label="Correu electrònic" title="defulleda.branding@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7 12 13 20.5 7"/></svg></a>
+        </span>
+      </span>
+    </div>
   </footer>
   <script src="app.js"></script>
 </body>
